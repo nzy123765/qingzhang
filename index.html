@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F5EE">
+  <meta name="description" content="轻账 · 一款安静、好用的本地记账应用">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="轻账">
+  <title>轻账 · 把日子记得清楚一点</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C5E48'/%3E%3Cpath d='M46 16c0 15-9 24-22 24h-6c0-14 10-23 23-23h5Z' fill='%23F8F5EE'/%3E%3Cpath d='M16 48c5-12 13-17 24-19' stroke='%23F8F5EE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9h9Z"/><path d="M21 8.5A9 9 0 0 0 15.5 3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.6 3.7-5.6 7.5-5.6s6.8 2 7.5 5.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Z"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9m0 0 4 4m-4-4-4 4M5 5h14"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14 7 3 3"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c0 9-6 13-13 13H4c0-8 6-13 13-13h3Z"/><path d="M4 20c3-7 7-9 12-10"/></symbol>
+  </svg>
+
+  <div class="stage">
+    <div class="phone" id="phone">
+      <main class="views" id="views">
+
+        <!-- 明细 -->
+        <section class="view is-active" id="view-home" aria-labelledby="home-title">
+          <header class="topbar">
+            <div class="brand">
+              <span class="brand-mark"><svg><use href="#i-leaf"/></svg></span>
+              <span class="brand-name" id="home-title">轻账</span>
+            </div>
+            <div class="top-actions">
+              <button class="icon-btn" id="searchBtn" type="button" aria-label="搜索账单">
+                <svg><use href="#i-search"/></svg>
+              </button>
+              <button class="avatar-btn" type="button" data-tab="me" aria-label="进入我的">L</button>
+            </div>
+          </header>
+
+          <div class="monthbar">
+            <button class="icon-btn tiny" type="button" data-month="-1" aria-label="上个月"><svg><use href="#i-left"/></svg></button>
+            <span class="month-label js-month-label">2026年11月</span>
+            <button class="icon-btn tiny" type="button" data-month="1" aria-label="下个月"><svg><use href="#i-right"/></svg></button>
+            <button class="today-btn" id="backToCurrent" type="button">回到本月</button>
+          </div>
+
+          <section class="hero" id="heroCard" aria-label="本月收支概览"></section>
+
+          <div class="insights" id="insights"></div>
+
+          <div class="section-head">
+            <h2 id="listTitle">本月明细</h2>
+            <span class="section-note" id="listCount"></span>
+          </div>
+
+          <div class="search-box" id="searchBox" hidden>
+            <svg><use href="#i-search"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索备注或分类…" autocomplete="off">
+            <button type="button" id="clearSearch" aria-label="清空搜索"><svg><use href="#i-close"/></svg></button>
+          </div>
+
+          <div class="transaction-list" id="transactionList"></div>
+          <div class="list-footer" id="listFooter"></div>
+        </section>
+
+        <!-- 统计 -->
+        <section class="view" id="view-stats" aria-labelledby="stats-title">
+          <header class="page-head">
+            <div>
+              <span class="eyebrow">INSIGHTS</span>
+              <h1 id="stats-title">统计</h1>
+            </div>
+            <div class="month-switch">
+              <button class="icon-btn tiny" type="button" data-month="-1" aria-label="上个月"><svg><use href="#i-left"/></svg></button>
+              <span class="js-month-label">2026年11月</span>
+              <button class="icon-btn tiny" type="button" data-month="1" aria-label="下个月"><svg><use href="#i-right"/></svg></button>
+            </div>
+          </header>
+
+          <div class="segment" id="statsType" role="tablist" aria-label="统计类型">
+            <button class="is-active" type="button" data-type="expense" role="tab">支出</button>
+            <button type="button" data-type="income" role="tab">收入</button>
+          </div>
+
+          <div id="statsContent"></div>
+        </section>
+
+        <!-- 预算 -->
+        <section class="view" id="view-budget" aria-labelledby="budget-title">
+          <header class="page-head">
+            <div>
+              <span class="eyebrow">BUDGET</span>
+              <h1 id="budget-title">预算</h1>
+            </div>
+            <div class="month-switch">
+              <button class="icon-btn tiny" type="button" data-month="-1" aria-label="上个月"><svg><use href="#i-left"/></svg></button>
+              <span class="js-month-label">2026年11月</span>
+              <button class="icon-btn tiny" type="button" data-month="1" aria-label="下个月"><svg><use href="#i-right"/></svg></button>
+            </div>
+          </header>
+          <div id="budgetContent"></div>
+        </section>
+
+        <!-- 我的 -->
+        <section class="view" id="view-me" aria-labelledby="me-title">
+          <header class="page-head">
+            <div>
+              <span class="eyebrow">PROFILE</span>
+              <h1 id="me-title">我的</h1>
+            </div>
+          </header>
+          <div id="meContent"></div>
+        </section>
+
+      </main>
+
+      <nav class="tabbar" aria-label="主导航">
+        <button class="tab is-active" type="button" data-tab="home">
+          <svg><use href="#i-list"/></svg><span>明细</span>
+        </button>
+        <button class="tab" type="button" data-tab="stats">
+          <svg><use href="#i-chart"/></svg><span>统计</span>
+        </button>
+        <div class="fab-slot" aria-hidden="true"></div>
+        <button class="tab" type="button" data-tab="budget">
+          <svg><use href="#i-wallet"/></svg><span>预算</span>
+        </button>
+        <button class="tab" type="button" data-tab="me">
+          <svg><use href="#i-user"/></svg><span>我的</span>
+        </button>
+        <button class="fab" id="addBtn" type="button" aria-label="记一笔">
+          <svg><use href="#i-plus"/></svg>
+        </button>
+      </nav>
+
+      <div class="backdrop" id="backdrop"></div>
+
+      <!-- 记一笔 -->
+      <section class="sheet entry-sheet" id="entrySheet" role="dialog" aria-modal="true" aria-labelledby="entryTitle" aria-hidden="true">
+        <div class="sheet-grab"></div>
+        <header class="sheet-head">
+          <button class="text-btn" type="button" id="entryCancel">取消</button>
+          <div class="type-toggle" id="entryType">
+            <button class="is-active" type="button" data-type="expense">支出</button>
+            <button type="button" data-type="income">收入</button>
+          </div>
+          <span class="sheet-head-spacer" id="entryTitle">记一笔</span>
+        </header>
+
+        <div class="entry-amount" id="entryAmount">
+          <span class="currency">¥</span>
+          <span class="amount-num is-placeholder" id="amountNum">0.00</span>
+          <span class="caret" aria-hidden="true"></span>
+        </div>
+
+        <div class="entry-meta">
+          <label class="meta-chip" for="entryDate">
+            <svg><use href="#i-calendar"/></svg>
+            <input type="date" id="entryDate">
+          </label>
+          <label class="meta-chip" for="entryAccount">
+            <svg><use href="#i-wallet"/></svg>
+            <select id="entryAccount">
+              <option value="wechat">微信</option>
+              <option value="alipay">支付宝</option>
+              <option value="bank">银行卡</option>
+              <option value="cash">现金</option>
+            </select>
+          </label>
+        </div>
+
+        <input class="note-input" id="entryNote" type="text" placeholder="添加备注…" maxlength="24" autocomplete="off">
+
+        <div class="cat-heading"><span>选择分类</span><span class="cat-hint" id="catCount">11 个分类</span></div>
+        <div class="cat-grid" id="catGrid"></div>
+
+        <div class="keypad" id="keypad">
+          <button class="key" type="button" data-key="1">1</button>
+          <button class="key" type="button" data-key="2">2</button>
+          <button class="key" type="button" data-key="3">3</button>
+          <button class="key fn" type="button" data-key="back" aria-label="退格"><svg><use href="#i-back"/></svg></button>
+          <button class="key" type="button" data-key="4">4</button>
+          <button class="key" type="button" data-key="5">5</button>
+          <button class="key" type="button" data-key="6">6</button>
+          <button class="key fn" type="button" data-key="clear">清空</button>
+          <button class="key" type="button" data-key="7">7</button>
+          <button class="key" type="button" data-key="8">8</button>
+          <button class="key" type="button" data-key="9">9</button>
+          <button class="key done" type="button" data-key="done" id="entryDone">完成</button>
+          <button class="key" type="button" data-key=".">.</button>
+          <button class="key" type="button" data-key="0">0</button>
+          <button class="key" type="button" data-key="00">00</button>
+        </div>
+      </section>
+
+      <!-- 账单详情 -->
+      <section class="sheet detail-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+        <div class="sheet-grab"></div>
+        <header class="sheet-head">
+          <span class="sheet-title" id="detailTitle">账单详情</span>
+          <button class="icon-btn tiny" type="button" id="detailClose" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div id="detailContent"></div>
+      </section>
+
+      <!-- 预算弹窗 -->
+      <div class="modal-wrap" id="budgetModal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle" aria-hidden="true">
+        <div class="modal">
+          <h3 id="budgetModalTitle">设置预算</h3>
+          <p class="modal-sub" id="budgetModalHint">预算会按自然月生效，可随时调整。</p>
+          <label class="field" id="budgetCatField">
+            <span>分类</span>
+            <select id="budgetCat"></select>
+          </label>
+          <label class="field">
+            <span>金额</span>
+            <span class="input-prefix">¥<input id="budgetInput" type="number" inputmode="decimal" min="0" step="100" placeholder="0"></span>
+          </label>
+          <div class="modal-actions">
+            <button class="btn ghost" type="button" id="budgetCancel">取消</button>
+            <button class="btn primary" type="button" id="budgetSave">保存</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 确认弹窗 -->
+      <div class="modal-wrap" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+        <div class="modal">
+          <h3 id="confirmTitle">确认操作</h3>
+          <p class="modal-sub" id="confirmText"></p>
+          <div class="modal-actions">
+            <button class="btn ghost" type="button" id="confirmCancel">取消</button>
+            <button class="btn danger" type="button" id="confirmOk">确认</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="stage-note">轻账 · 数据只保存在你的浏览器里</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
